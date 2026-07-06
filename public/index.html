@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archives Numériques de la République Centrafricaine — Catalogue officiel des actes</title>
+<meta name="description" content="Portail national d'archivage : textes réglementaires, décisions de justice, conventions et codes, certifiés par le comité de publication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Bandeau officiel -->
+<div class="gov-banner">
+  <svg class="gov-flag" viewBox="0 0 30 20" aria-hidden="true" role="img">
+    <rect width="30" height="5" y="0" fill="#003082"/>
+    <rect width="30" height="5" y="5" fill="#FFFFFF"/>
+    <rect width="30" height="5" y="10" fill="#289728"/>
+    <rect width="30" height="5" y="15" fill="#FFCE00"/>
+    <rect x="12.5" width="5" height="20" fill="#D21034"/>
+    <polygon points="4.60,0.60 5.04,1.89 6.41,1.91 5.31,2.73 5.72,4.04 4.60,3.25 3.48,4.04 3.89,2.73 2.79,1.91 4.16,1.89" fill="#FFCE00"/>
+  </svg>
+  Site officiel des Archives Numériques de la République Centrafricaine
+  <span class="gov-secure">🔒 Les actes publiés ici sont certifiés par le comité de publication</span>
+</div>
+
+<!-- En-tête institutionnel -->
+<header class="site-header">
+  <a class="brand" href="#" id="brandHome">
+    <svg class="brand-seal" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" stroke="#C9A227" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="18.5" stroke="#C9A227" stroke-width=".7" opacity=".5"/>
+      <path d="M24 8.5l2 4.2 4.6.7-3.3 3.3.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.3 4.6-.7 2-4.2z" fill="#C9A227"/>
+      <path d="M24 23v13M17 26.5h14M17 26.5l-2.3 5.4h4.6L17 26.5zm14 0l-2.3 5.4h4.6L31 26.5z" stroke="#C9A227" stroke-width="1.3" stroke-linejoin="round"/>
+      <rect x="20.5" y="36.5" width="7" height="2" rx="1" fill="#C9A227"/>
+    </svg>
+    <span class="brand-txt">
+      <span class="brand-name" id="brandName">Archives Numériques</span>
+      <span class="brand-sub" id="brandSub">République Centrafricaine · Unité — Dignité — Travail</span>
+    </span>
+  </a>
+  <nav class="site-nav" id="topNav" aria-label="Navigation principale"></nav>
+  <div class="header-right">
+    <div id="authArea"></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<main class="content" id="view"></main>
+
+<!-- Pied de page institutionnel -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="foot-title">Archives Numériques<br>de la République Centrafricaine</div>
+      <p>La mémoire officielle de la Nation : textes réglementaires, décisions de justice, conventions et codes de conduite, vérifiés et certifiés avant publication.</p>
+    </div>
+    <div class="foot-col" id="footConsulter">
+      <h5>Consulter</h5>
+      <a href="#" data-goto="accueil">Accueil</a>
+      <a href="#" data-goto="catalogue">Catalogue des actes</a>
+      <a href="#" data-goto="dossiers">Dossiers d’archives</a>
+    </div>
+    <div class="foot-col" id="footContribuer">
+      <h5>Contribuer</h5>
+      <a href="#" data-auth="login">Se connecter</a>
+      <a href="#" data-auth="register">Demander un compte</a>
+      <a href="#" data-goto="soumettre" data-need-auth="1">Soumettre un acte</a>
+      <a href="#" data-don="1">Faire un don</a>
+    </div>
+    <div class="foot-col">
+      <h5>Services</h5>
+      <span class="foot-note">Copies PDF certifiées</span>
+      <span class="foot-note">Paiement mobile money<br>(Orange Money, Telecel Money, Moov, Wave…)</span>
+    </div>
+  </div>
+  <div class="foot-bar">Plateforme de démonstration · © <span id="footYear"></span> Archives Numériques RCA — Bangui</div>
+</footer>
+
+<!-- Connexion / inscription (modal) -->
+<div class="auth-overlay" id="authScreen">
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" aria-label="Fermer">&times;</button>
+    <div class="auth-head">
+      <svg class="auth-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#C9A227" stroke-width="1.5"/>
+        <path d="M24 9l1.6 3.4L29 13l-2.4 2.6.6 3.6-3.2-1.7-3.2 1.7.6-3.6L19 13l3.4-.6L24 9z" fill="#C9A227"/>
+        <path d="M24 20v15M16 24h16M16 24l-2.5 6h5L16 24zm16 0l-2.5 6h5L32 24z" stroke="#0E2A4A" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <h1>Espace sécurisé</h1>
+      <div class="sub">Archives Numériques · République Centrafricaine</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Connexion</button>
+        <button class="auth-tab" id="tabRegister">Demander un compte</button>
+      </div>
+      <div class="auth-msg" id="authMsg" style="display:none"></div>
+
+      <div id="loginForm">
+        <div class="field"><label>Adresse e-mail</label><input type="email" id="liEmail" placeholder="vous@archive.cf"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="liPwd" placeholder="••••••••"></div>
+        <button class="btn btn-primary block" id="btnLogin">Se connecter</button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <div class="field"><label>Nom complet</label><input id="rgNom" placeholder="Prénom Nom"></div>
+        <div class="field"><label>Organisation / service</label><input id="rgOrg" placeholder="Ministère, direction, service…"></div>
+        <div class="field"><label>Numéro de téléphone</label><input id="rgTel" type="tel" placeholder="+236 XX XX XX XX"></div>
+        <div class="field"><label>Adresse e-mail</label><input type="email" id="rgEmail" placeholder="vous@archive.cf"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="rgPwd" placeholder="6 caractères minimum"></div>
+        <button class="btn btn-gold block" id="btnRegister">Envoyer la demande</button>
+        <div class="demo-note">Votre compte sera créé en statut « en attente » et activé par l’administrateur avant la première connexion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
